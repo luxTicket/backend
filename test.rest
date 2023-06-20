@@ -1,0 +1,68 @@
+GET http://localhost:3001/user
+###
+POST http://localhost:3001/user
+Content-Type: application/json
+
+{
+    "name": "hugo",
+    "email": "hugo.marrasse@epitech.eu",
+    "password": "1234"
+}
+###
+GET http://localhost:3001/seller
+###
+PUT http://localhost:3001/seller/b3f380e4-43e5-4aad-af7f-81fa9e79b56c
+Content-Type: application/json
+
+{
+    "active": true
+}
+###
+POST http://localhost:3001/seller
+Content-Type: application/json
+
+{
+    "name": "seller1",
+    "sellerCode": "code1",
+    "privateCode": "privatCode1"
+}
+###
+DELETE http://localhost:3001/seller/b3f380e4-43e5-4aad-af7f-81fa9e79b56c
+###
+GET http://localhost:3001/seller/75f92890-44b3-4d7c-bb56-c90770eda99b
+###
+POST http://localhost:3001/seller/code
+Content-Type: application/json
+
+{
+    "sellerCode": "1234"
+}
+###
+POST http://localhost:3001/seller/code
+Content-Type: application/json
+
+{
+    "sellerCode": "1234"
+}
+###
+POST http://localhost:3001/seller/private-code
+Content-Type: application/json
+
+{
+    "privateCode": "privatCode1"
+}
+###
+GET http://localhost:3001/ticket
+###
+POST http://localhost:3001/ticket
+Content-Type: application/json
+
+{
+    "name": "ticket1",
+    "description": "description1",
+    "basePrice": 100
+}
+###
+GET http://localhost:3001/ticket/3f7caa9e-55e8-430a-b941-a6f0c66033dc
+###
+GET http://localhost:3001/ticket?active=false
