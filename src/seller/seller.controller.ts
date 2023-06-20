@@ -115,6 +115,7 @@ export class SellerController {
     try {
       const code = await this.sellerService.verifyCode(data);
 
+      console.log("code", code);
       return res.status(200).json({
         data: code,
         success: true,

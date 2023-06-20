@@ -58,9 +58,12 @@ export class SellerService {
   }
 
   async verifyCode(data: VerifySellerCodeDto): Promise<any> {
+    console.log("data", data);
     if (data.sellerUuid) {
       const seller: Seller = await this.getOne({
         uuid: data.sellerUuid,
+        active: true,
+        archived: false
       } as GetSellerDto);
 
       if (seller.sellerCode === data.sellerCode) {
@@ -71,10 +74,12 @@ export class SellerService {
 
     const seller = await this.getOne({
       sellerCode: data.sellerCode,
+      active: true,
+      archived: false
     } as GetSellerDto);
 
     if (seller) {
-      return seller.uuid;
+      return seller;
     }
     throw new BadRequestException('Invalid seller code');
   }
@@ -83,7 +88,9 @@ export class SellerService {
     if (data.sellerUuid) {
       const seller: Seller = await this.getOne({
         uuid: data.sellerUuid,
-      } as GetSellerDto);
+        active: true,
+        archived: false
+        } as GetSellerDto);
 
       if (seller.privateCode === data.privateCode) {
         return true;
@@ -93,10 +100,12 @@ export class SellerService {
 
     const seller = await this.getOne({
       privateCode: data.privateCode,
+      active: true,
+      archived: false
     } as GetSellerDto);
 
     if (seller) {
-      return seller.uuid;
+      return seller;
     }
     throw new BadRequestException('Invalid private code');
   }
